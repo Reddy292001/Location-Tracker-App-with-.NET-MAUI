@@ -1,0 +1,46 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="MauiApp2.Pages.MapPage"
+             Title="Location Tracker">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="8" ColumnSpacing="4" RowSpacing="4">
+
+        <!-- Status Bar -->
+        <Label Grid.Row="0" 
+               x:Name="StatusLabel" 
+               Text="Ready to track" 
+               FontSize="14"
+               Padding="12"
+               TextColor="#333333"/>
+
+        <!-- Map -->
+        <maps:Map x:Name="MainMap" 
+                  Grid.Row="1" 
+                  MapType="Street" 
+                  IsShowingUser="True"/>
+
+        <!-- Controls -->
+        <Grid Grid.Row="2" 
+              ColumnDefinitions="*,*,*" 
+              ColumnSpacing="4">
+            <Button x:Name="StartButton" 
+                    Grid.Column="0" 
+                    Text="Start Tracking" 
+                    Clicked="OnStartClicked"
+                    BackgroundColor="#4A90E2"/>
+
+            <Button x:Name="StopButton" 
+                    Grid.Column="1" 
+                    Text="Stop Tracking" 
+                    Clicked="OnStopClicked" 
+                    IsEnabled="False"
+                    BackgroundColor="#E74C3C"/>
+
+            <Button Grid.Column="2" 
+                    Text="Refresh" 
+                    Clicked="OnRefreshClicked"
+                    BackgroundColor="#27AE60"/>
+        </Grid>
+    </Grid>
+</ContentPage>

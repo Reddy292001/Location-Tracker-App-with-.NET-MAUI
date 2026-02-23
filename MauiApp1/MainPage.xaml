@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LocationTrackingApp.MainPage"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             Title="Location Tracking">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header with controls -->
+        <VerticalStackLayout Grid.Row="0" Padding="10" Spacing="10">
+            <Label Text="Location Tracking & Heat Map" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btnStartTracking" 
+                        Text="Start Tracking" 
+                        Clicked="OnStartTrackingClicked"
+                        BackgroundColor="Green"
+                        TextColor="White"/>
+
+                <Button x:Name="btnStopTracking" 
+                        Text="Stop Tracking" 
+                        Clicked="OnStopTrackingClicked"
+                        BackgroundColor="Red"
+                        TextColor="White"
+                        IsEnabled="False"/>
+
+                <Button x:Name="btnShowHeatMap" 
+                        Text="Show Heat Map" 
+                        Clicked="OnShowHeatMapClicked"
+                        BackgroundColor="Blue"
+                        TextColor="White"/>
+            </HorizontalStackLayout>
+
+            <Label x:Name="lblStatus" 
+                   Text="Status: Not tracking" 
+                   HorizontalOptions="Center"
+                   TextColor="Gray"/>
+
+            <Label x:Name="lblLocationCount" 
+                   Text="Locations recorded: 0" 
+                   HorizontalOptions="Center"
+                   TextColor="Gray"/>
+        </VerticalStackLayout>
+
+        <!-- Map control -->
+        <maps:Map x:Name="map" 
+                  Grid.Row="1" 
+                  IsScrollEnabled="True"
+                  IsZoomEnabled="True">
+            <maps:Map.ItemTemplate>
+                <DataTemplate>
+                    <maps:Pin Location="{Binding Location}"
+                              Label="{Binding Label}"
+                              Address="{Binding Address}"/>
+                </DataTemplate>
+            </maps:Map.ItemTemplate>
+        </maps:Map>
+
+        <!-- Footer with legend -->
+        <VerticalStackLayout Grid.Row="2" Padding="10" BackgroundColor="#F0F0F0">
+            <Label Text="Heat Map Legend" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <HorizontalStackLayout>
+                    <BoxView Color="Blue" WidthRequest="20" HeightRequest="20"/>
+                    <Label Text="Low Activity" VerticalOptions="Center" Margin="5,0"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                    <BoxView Color="Red" WidthRequest="20" HeightRequest="20"/>
+                    <Label Text="High Activity" VerticalOptions="Center" Margin="5,0"/>
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
