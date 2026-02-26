@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android String Resources -->
 <resources>
-  <!-- Replace the value below with your Google Maps API key. Keep this file out of source control or use a build-time replacement. -->
+  <!-- Google Maps API Key - SECURITY WARNING -->
+  <!-- Replace the value below with your actual Google Maps API key -->
+  <!-- IMPORTANT: Keep this file out of source control or use a build-time replacement -->
+  <!-- For production use, consider using environment variables or secure configuration -->
   <string name="google_maps_api_key">AIzaSyC3_0KpA4wCaJdwRfBIoYsd1-at_MfzwkQ</string>
 </resources>

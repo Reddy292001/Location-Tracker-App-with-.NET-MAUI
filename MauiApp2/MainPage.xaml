@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- MainPage XAML - Simple welcome page with button interaction -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.MainPage">
+    <!-- Main vertical layout container -->
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <!-- Welcome heading -->
+        <Label Text="Welcome to .NET MAUI!"
+               SemanticProperties.HeadingLevel="Level1"
+               FontSize="24"
+               HorizontalOptions="Center" />
+        <!-- Button for user interaction, triggers OnCounterClicked event handler -->
+        <Button Text="Click me" Clicked="OnCounterClicked" />
+    </VerticalStackLayout>
+</ContentPage>

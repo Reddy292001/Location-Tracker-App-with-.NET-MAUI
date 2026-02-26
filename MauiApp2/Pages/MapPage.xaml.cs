@@ -11,12 +11,26 @@ using Color = Microsoft.Maui.Graphics.Color;
 
 namespace MauiApp2.Pages
 {
+    /// <summary>
+    /// MapPage displays a map of tracked locations with polyline visualization.
+    /// Allows users to start/stop location tracking and view the tracking history on the map.
+    /// </summary>
     public partial class MapPage : ContentPage
     {
+        /// <summary>Database instance for retrieving stored location records</summary>
         readonly LocationDatabase _db;
+
+        /// <summary>Service for managing location tracking operations</summary>
         readonly LocationTrackerService _tracker;
+
+        /// <summary>Maximum number of pins to display on the map to maintain performance</summary>
         const int MaxVisiblePins = 100;
 
+        /// <summary>
+        /// Initializes a new instance of MapPage with required dependencies.
+        /// </summary>
+        /// <param name=\"db\">The location database</param>
+        /// <param name=\"tracker\">The location tracker service</param>
         public MapPage(LocationDatabase db, LocationTrackerService tracker)
         {
             InitializeComponent();
@@ -29,6 +43,9 @@ namespace MauiApp2.Pages
             _tracker.LogMessage += Tracker_LogMessage;
         }
 
+        /// <summary>
+        /// Handles the page loaded event. Refreshes the map display and updates button states.
+        /// </summary>
         private async void MapPage_Loaded(object? sender, EventArgs e)
         {
             await RefreshMapAsync();
@@ -39,11 +56,19 @@ namespace MauiApp2.Pages
             });
         }
 
+        /// <summary>
+        /// Handles the page unloaded event. Unsubscribes from tracker events.
+        /// </summary>
         private void MapPage_Unloaded(object? sender, EventArgs e)
         {
             _tracker.LogMessage -= Tracker_LogMessage;
         }
 
+        /// <summary>
+        /// Handles tracker log messages and displays them in the debug console.
+        /// </summary>
+        /// <param name=\"sender\">The event sender</param>
+        /// <param name=\"message\">The log message from the tracker</param>
         private void Tracker_LogMessage(object? sender, string message)
         {
             MainThread.BeginInvokeOnMainThread(() =>
@@ -53,7 +78,11 @@ namespace MauiApp2.Pages
             });
         }
 
-        async System.Threading.Tasks.Task RefreshMapAsync()
+        /// <summary>
+        /// Refreshes the map display by loading all location records and updating the visualization.
+        /// Draws a polyline for the complete tracking path and adds intelligently sampled pins.
+        /// </summary>
+        private async System.Threading.Tasks.Task RefreshMapAsync()
         {
             try
             {
@@ -100,6 +129,11 @@ namespace MauiApp2.Pages
             }
         }
 
+        /// <summary>
+        /// Intelligently samples and adds pins to the map based on the number of tracked points.
+        /// If the number of points exceeds MaxVisiblePins, it samples evenly spaced points.
+        /// </summary>
+        /// <param name="points">The complete list of location records</param>
         private void AddSmartPins(List<LocationRecord> points)
         {
             try
@@ -116,13 +150,13 @@ namespace MauiApp2.Pages
                 }
                 else
                 {
-                    // Sample pins evenly across the entire dataset
+                    // Sample pins evenly across the entire dataset to avoid performance degradation
                     var step = points.Count / MaxVisiblePins;
                     for (int i = 0; i < points.Count; i += step)
                     {
                         AddPin(points[i]);
                     }
-                    // Always add the last point
+                    // Always add the last point to show current location
                     AddPin(points.Last());
                 }
             }
@@ -150,6 +184,10 @@ namespace MauiApp2.Pages
             }
         }
 
+        /// <summary>
+        /// Handles the Start Tracking button click event.
+        /// Initiates location tracking with 3-second update interval.
+        /// </summary>
         private async void OnStartClicked(object sender, EventArgs e)
         {
             if (!_tracker.IsTracking)

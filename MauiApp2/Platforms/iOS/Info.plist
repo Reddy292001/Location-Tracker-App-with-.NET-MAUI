@@ -1,24 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- iOS App Configuration -->
+<!-- Defines app capabilities, permissions, supported devices, and orientations -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <!-- Requires iPhone OS (not iPad only) -->
     <key>LSRequiresIPhoneOS</key>
     <true/>
+    <!-- Supported device types: 1=iPhone, 2=iPad -->
     <key>UIDeviceFamily</key>
     <array>
         <integer>1</integer>
         <integer>2</integer>
     </array>
+    <!-- Required device capabilities -->
     <key>UIRequiredDeviceCapabilities</key>
     <array>
         <string>arm64</string>
     </array>
+    <!-- Supported orientations for iPhone -->
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>
         <string>UIInterfaceOrientationLandscapeLeft</string>
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
+    <!-- Supported orientations for iPad -->
     <key>UISupportedInterfaceOrientations~ipad</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>
@@ -26,10 +33,13 @@
         <string>UIInterfaceOrientationLandscapeLeft</string>
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
+    <!-- App icon assets -->
     <key>XSAppIconAssets</key>
     <string>Assets.xcassets/appicon.appiconset</string>
+    <!-- Location permission for foreground use -->
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>This app needs access to your location to show it on the map and track your location.</string>
+    <!-- Location permission for background use -->
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>This app needs access to your location to show it on the map and track your location in the background.</string>
 </dict>

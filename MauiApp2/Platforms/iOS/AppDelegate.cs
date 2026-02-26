@@ -2,9 +2,17 @@
 
 namespace MauiApp2
 {
+    /// <summary>
+    /// AppDelegate is the entry point for the iOS application.
+    /// Handles application lifecycle events and initializes the MAUI app.
+    /// </summary>
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate
     {
+        /// <summary>
+        /// Creates and returns the configured MauiApp instance.
+        /// </summary>
+        /// <returns>The initialized MauiApp</returns>
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
 
         // If you intend to use Google Maps on iOS (Google Maps SDK for iOS),

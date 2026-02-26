@@ -8,27 +8,51 @@ using Microsoft.Maui.Devices;
 
 namespace MauiApp2.Services
 {
+    /// <summary>
+    /// LocationTrackerService manages GPS tracking functionality.
+    /// Handles permission requests, location acquisition, and distance threshold validation.
+    /// </summary>
     public class LocationTrackerService
     {
+        /// <summary>Database instance for persisting location records</summary>
         readonly LocationDatabase _db;
-        CancellationTokenSource? _cts;
-        Location? _lastLocation;
-        const double MinDistanceThreshold = 10; // meters
 
+        /// <summary>Cancellation token source for stopping the tracking loop</summary>
+        CancellationTokenSource? _cts;
+
+        /// <summary>Last recorded location used for distance threshold comparison</summary>
+        Location? _lastLocation;
+
+        /// <summary>Minimum distance in meters between recordings to avoid duplicate data points</summary>
+        const double MinDistanceThreshold = 10;
+
+        /// <summary>Indicates whether location tracking is currently active</summary>
         public bool IsTracking { get; private set; }
+
+        /// <summary>Event fired with status messages during tracking operations</summary>
         public event EventHandler<string>? LogMessage;
 
+        /// <summary>
+        /// Initializes a new instance of LocationTrackerService.
+        /// </summary>
+        /// <param name="db">The location database for storing records</param>
         public LocationTrackerService(LocationDatabase db)
         {
             _db = db;
         }
 
+        /// <summary>
+        /// Starts the location tracking process in a continuous loop.
+        /// Requests location permissions before starting and saves locations to the database.
+        /// </summary>
+        /// <param name=\"interval\">Time interval between location updates (default: 5 seconds)</param>
+        /// <returns>Task representing the tracking operation</returns>
         public async Task StartAsync(TimeSpan? interval = null)
         {
             if (IsTracking)
                 return;
 
-            // request permissions first
+            // Request permissions first
             var ok = await EnsurePermissionsAsync();
             if (!ok)
             {
@@ -82,9 +106,15 @@ namespace MauiApp2.Services
             return distance >= MinDistanceThreshold;
         }
 
+        /// <summary>
+        /// Calculates the distance between two geographic locations using the Haversine formula.
+        /// </summary>
+        /// <param name=\"loc1\">First location coordinate</param>
+        /// <param name=\"loc2\">Second location coordinate</param>
+        /// <returns>Distance in meters between the two locations</returns>
         private double GetDistanceInMeters(Location loc1, Location loc2)
         {
-            // Haversine formula for distance calculation
+            // Haversine formula for accurate great-circle distance calculation
             const double R = 6371000; // Earth radius in meters
             var dLat = (loc2.Latitude - loc1.Latitude) * Math.PI / 180;
             var dLon = (loc2.Longitude - loc1.Longitude) * Math.PI / 180;
